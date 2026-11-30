@@ -1,6 +1,10 @@
 import json
 
 import frappe
+from frappe.desk.form import assign_to
+
+# Older Frappe v15 accepts the server-only argument in add().
+add_assignment = getattr(assign_to, "_add", assign_to.add)
 
 
 def add_or_remove_lost_reason_section_in_sidepanel(doc):
